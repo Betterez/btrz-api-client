@@ -1,7 +1,7 @@
 export = financingCostsFactory;
 /**
  * @typedef {Object} FinancingCostValidity
- * @property {string} [issuer] - Bank or issuer offering the cost
+ * @property {string|null} [issuer] - Bank or issuer offering the cost
  * @property {string[]} [bins] - Allowed 6-8 digit BINs; empty means any card of the brand
  * @property {string[]} [excludedBins] - BINs never allowed
  * @property {string|null} [validFrom] - First valid day (YYYY-MM-DD) in the account's time zone
@@ -43,7 +43,7 @@ type FinancingCostValidity = {
     /**
      * - Bank or issuer offering the cost
      */
-    issuer?: string;
+    issuer?: string | null;
     /**
      * - Allowed 6-8 digit BINs; empty means any card of the brand
      */
