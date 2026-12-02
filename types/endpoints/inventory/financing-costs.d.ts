@@ -1,5 +1,13 @@
 export = financingCostsFactory;
 /**
+ * @typedef {Object} FinancingCostValidity
+ * @property {string} [issuer] - Bank or issuer offering the cost
+ * @property {string[]} [bins] - Allowed 6-8 digit BINs; empty means any card of the brand
+ * @property {string[]} [excludedBins] - BINs never allowed
+ * @property {string|null} [validFrom] - First valid day (YYYY-MM-DD) in the account's time zone
+ * @property {string|null} [validTo] - Last valid day (YYYY-MM-DD); null means no end
+ */
+/**
  * @typedef {Object} FinancingCostsQuery
  * @property {string} [providerId] - Provider account ID
  */
@@ -23,11 +31,33 @@ declare function financingCostsFactory({ client, internalAuthTokenProvider }: {
     remove: Function;
 };
 declare namespace financingCostsFactory {
-    export { FinancingCostsQuery };
+    export { FinancingCostValidity, FinancingCostsQuery };
 }
 type FinancingCostsQuery = {
     /**
      * - Provider account ID
      */
     providerId?: string;
+};
+type FinancingCostValidity = {
+    /**
+     * - Bank or issuer offering the cost
+     */
+    issuer?: string;
+    /**
+     * - Allowed 6-8 digit BINs; empty means any card of the brand
+     */
+    bins?: string[];
+    /**
+     * - BINs never allowed
+     */
+    excludedBins?: string[];
+    /**
+     * - First valid day (YYYY-MM-DD) in the account's time zone
+     */
+    validFrom?: string | null;
+    /**
+     * - Last valid day (YYYY-MM-DD); null means no end
+     */
+    validTo?: string | null;
 };
