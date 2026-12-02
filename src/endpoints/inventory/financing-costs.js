@@ -17,7 +17,7 @@ const {
 
 /**
  * @typedef {Object} FinancingCostValidity
- * @property {string} [issuer] - Bank or issuer offering the cost
+ * @property {string|null} [issuer] - Bank or issuer offering the cost
  * @property {string[]} [bins] - Allowed 6-8 digit BINs; empty means any card of the brand
  * @property {string[]} [excludedBins] - BINs never allowed
  * @property {string|null} [validFrom] - First valid day (YYYY-MM-DD) in the account's time zone
@@ -85,7 +85,7 @@ function financingCostsFactory({client, internalAuthTokenProvider}) {
    * @param {Object} opts.financingCost - Financing cost (name, internalId, currencyCode, dow, creditCard, maxQuota, interest, enabled; optional issuer, bins, excludedBins, validFrom, validTo, see FinancingCostValidity)
    * @param {Object} [opts.headers] - Optional headers
    * @returns {Promise<import("axios").AxiosResponse<{ financingcost: Object }>>}
-   * @throws When response is 4xx/5xx (400 WRONG_DATA, 401, 409 duplicated internalId, 500)
+   * @throws When response is 4xx/5xx (400 WRONG_DATA, 400 INVALID_FINANCINGCOST_BINS, 400 INVALID_FINANCINGCOST_VALIDITY, 401, 409 duplicated internalId, 500)
    */
   function create({jwtToken, token, financingCost, headers}) {
     return client({
@@ -126,7 +126,7 @@ function financingCostsFactory({client, internalAuthTokenProvider}) {
    * @param {Object} opts.financingCost - Financing cost (name, internalId, currencyCode, dow, creditCard, maxQuota, interest, enabled; optional issuer, bins, excludedBins, validFrom, validTo, see FinancingCostValidity)
    * @param {Object} [opts.headers] - Optional headers
    * @returns {Promise<import("axios").AxiosResponse<{ financingcost: Object }>>}
-   * @throws When response is 4xx/5xx (400 WRONG_DATA, 401, 404 not found, 409 duplicated internalId, 500)
+   * @throws When response is 4xx/5xx (400 WRONG_DATA, 400 INVALID_FINANCINGCOST_BINS, 400 INVALID_FINANCINGCOST_VALIDITY, 401, 404 not found, 409 duplicated internalId, 500)
    */
   function update({jwtToken, token, id, financingCost, headers}) {
     return client({
