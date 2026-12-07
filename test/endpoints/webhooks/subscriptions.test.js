@@ -44,6 +44,27 @@ describe("webhooks/subscriptions", () => {
     });
   });
 
+  it("should list one subscription's history", () => {
+    const id = "subscriptionId";
+    axiosMock.onGet(`/subscriptions/${id}/history`).reply(expectRequest({statusCode: 200, token, jwtToken}));
+    return api.webhooks.subscriptions.history({token, jwtToken, id});
+  });
+
+  it("should list account subscription history with the query params", () => {
+    const query = {
+      date_from: "2026-03-10",
+      date_to: "2026-03-10",
+      reason: "deleted",
+      event: "ticket.created",
+      url: "https://hooks.example/exact",
+      changed_by: "user-9",
+      page: 2,
+      page_size: 20
+    };
+    axiosMock.onGet("/subscription-histories").reply(expectRequest({statusCode: 200, token, jwtToken, query}));
+    return api.webhooks.subscriptions.histories({token, jwtToken, query});
+  });
+
   it("should PUT a subscription", () => {
     const id = "123123123123";
     const subscription = {
