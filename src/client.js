@@ -518,7 +518,7 @@ function createInvoices({baseURL, headers, timeout, overrideFn, internalAuthToke
 }
 
 /**
- * Creates the BPE API client (configuration).
+ * Creates the BPE API client (configuration, SEFAZ authorization).
  * @param {CreateModuleOptions} opts - Client options
  * @returns {Object} Object with bpes endpoint namespaces and __test.client
  */
@@ -527,6 +527,7 @@ function createBpes({baseURL, headers, timeout, overrideFn, internalAuthTokenPro
 
   return {
     configuration: require("./endpoints/bpes/configuration.js")({client, internalAuthTokenProvider}),
+    sefazBpes: require("./endpoints/bpes/sefaz-bpes.js")({client, internalAuthTokenProvider}),
     __test: {
       client
     }
