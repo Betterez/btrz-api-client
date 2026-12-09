@@ -50,14 +50,14 @@ function labelsFactory({client, internalAuthTokenProvider}) {
   }
 
   /**
-   * POST /labels - create label.
+   * POST /labels - create label. The name is trimmed and must be unique per account and type, ignoring case.
    * @param {Object} opts
    * @param {string} [opts.token] - API key
    * @param {string} [opts.jwtToken] - JWT or internal auth symbol
    * @param {Object} opts.label - Label payload (name, description, color required; type: ticket|manifest)
    * @param {Object} [opts.headers] - Optional headers
    * @returns {Promise<import("axios").AxiosResponse<{ label: Object }>>}
-   * @throws 400 WRONG_DATA (name/description/color required), INVALID_TYPE; 401; 500.
+   * @throws 400 WRONG_DATA (name/description/color required), INVALID_TYPE; 401; 409 LABEL_NAME_IN_USE; 500.
    */
   function create({jwtToken, label, token, headers}) {
     return client({
@@ -69,7 +69,8 @@ function labelsFactory({client, internalAuthTokenProvider}) {
   }
 
   /**
-   * PUT /labels/:labelId - update label.
+   * PUT /labels/:labelId - update label. The type can't change; the name is trimmed and must be unique per account and type,
+   * ignoring case; omitting disabled keeps it.
    * @param {Object} opts
    * @param {string} [opts.token] - API key
    * @param {string} [opts.jwtToken] - JWT or internal auth symbol
@@ -77,7 +78,8 @@ function labelsFactory({client, internalAuthTokenProvider}) {
    * @param {Object} opts.label - Label payload (LabelData)
    * @param {Object} [opts.headers] - Optional headers
    * @returns {Promise<import("axios").AxiosResponse<{ label: Object }>>}
-   * @throws 400 WRONG_DATA, INVALID_TYPE, LABEL_ALREADY_USED; 401; 404 LABEL_NOT_FOUND; 500.
+   * @throws 400 WRONG_DATA, INVALID_TYPE, LABEL_TYPE_CANNOT_CHANGE; 401; 404 LABEL_NOT_FOUND (also a deleted label);
+   * 409 LABEL_NAME_IN_USE; 500.
    */
   function update({jwtToken, token, labelId, label, headers}) {
     return client({
@@ -90,14 +92,15 @@ function labelsFactory({client, internalAuthTokenProvider}) {
 
 
   /**
-   * DELETE /labels/:labelId - remove label.
+   * DELETE /labels/:labelId - soft delete: the label is marked deleted and disabled, and no longer returned.
    * @param {Object} opts
    * @param {string} [opts.token] - API key
    * @param {string} [opts.jwtToken] - JWT or internal auth symbol
    * @param {string} opts.labelId - Label id (24 hex characters)
    * @param {Object} [opts.headers] - Optional headers
    * @returns {Promise<import("axios").AxiosResponse<{ labelId: string }>>}
-   * @throws 400 LABEL_ID (invalid format), LABEL_ALREADY_USED; 401; 404 LABEL_NOT_FOUND; 500.
+   * @throws 400 LABEL_ID (invalid format), LABEL_ALREADY_USED (the label is on a manifest); 401;
+   * 404 LABEL_NOT_FOUND (also when already deleted); 500.
    */
   function remove({jwtToken, token, labelId, headers}) {
     return client({
