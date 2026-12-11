@@ -31,6 +31,22 @@ describe("operations/transport-regulations", () => {
     });
   });
 
+  it("should GET the CNRT list linked to a manifest", () => {
+    const manifestId = "5a8b0c9d1e2f3a4b5c6d7e8f";
+    axiosMock.onGet(`/transport-regulations/cnrt/manifests/${manifestId}`).reply(expectRequest({
+      statusCode: 200,
+      token,
+      jwtToken
+    }));
+    return api.operations.transportRegulations.cnrt.manifests.get({
+      token,
+      jwtToken,
+      manifestId
+    }).then((httpResponse) => {
+      assert.deepStrictEqual(httpResponse.status, 200);
+    });
+  });
+
   it("should PUT the CNRT list linked to a manifest", () => {
     const manifestId = "5a8b0c9d1e2f3a4b5c6d7e8f";
     const data = {
