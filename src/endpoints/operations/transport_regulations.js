@@ -31,6 +31,22 @@ function transportRegulationsFactory({client, internalAuthTokenProvider}) {
     },
     manifests: {
       /**
+       * GET /transport-regulations/cnrt/manifests/:manifestId - get the CNRT list linked to the manifest.
+       * @param {Object} opts
+       * @param {string} opts.manifestId - Manifest id
+       * @param {string} [opts.token] - API key
+       * @param {string} [opts.jwtToken] - JWT or internal auth symbol
+       * @param {Object} [opts.headers] - Optional headers
+       * @returns {Promise<import("axios").AxiosResponse>}
+       */
+      get({manifestId, token, jwtToken, headers}) {
+        return client({
+          url: `/transport-regulations/cnrt/manifests/${manifestId}`,
+          method: "get",
+          headers: authorizationHeaders({token, jwtToken, internalAuthTokenProvider, headers})
+        });
+      },
+      /**
        * PUT /transport-regulations/cnrt/manifests/:manifestId - link a CNRT list made by hand to the trip.
        * @param {Object} opts
        * @param {string} opts.manifestId - Manifest id
