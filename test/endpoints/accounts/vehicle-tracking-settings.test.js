@@ -11,40 +11,34 @@ describe("accounts/vehicle-tracking-settings", () => {
     axiosMock.reset();
   });
 
-  it("should GET the settings of a provider", () => {
+  it("should GET the settings of a provider", async () => {
     axiosMock.onGet(`/vehicle-tracking-settings/${provider}`)
       .reply(expectRequest({statusCode: 200, token, jwtToken, requireJwtTokenOnGet: true}));
-    return api.accounts.vehicleTrackingSettings.get({token, jwtToken, provider}).then((httpResponse) => {
-      assert.deepStrictEqual(httpResponse.status, 200);
-    });
+    const httpResponse = await api.accounts.vehicleTrackingSettings.get({token, jwtToken, provider});
+    assert.deepStrictEqual(httpResponse.status, 200);
   });
 
-  it("should PUT the settings of a provider with the data as the body", () => {
+  it("should PUT the settings of a provider with the data as the body", async () => {
     const data = {enabled: true, baseUrl: "https://tracking.example.com/api", clientId: "demo", clientSecret: "s3cret"};
     axiosMock.onPut(`/vehicle-tracking-settings/${provider}`)
       .reply(expectRequest({statusCode: 200, token, jwtToken, body: data}));
-    return api.accounts.vehicleTrackingSettings.update({token, jwtToken, provider, data}).then((httpResponse) => {
-      assert.deepStrictEqual(httpResponse.status, 200);
-    });
+    const httpResponse = await api.accounts.vehicleTrackingSettings.update({token, jwtToken, provider, data});
+    assert.deepStrictEqual(httpResponse.status, 200);
   });
 
-  it("should GET the credentials of a provider with the query", () => {
+  it("should GET the credentials of a provider with the query", async () => {
     const query = {providerId: "6261875eaad6f32745351fe2"};
     axiosMock.onGet(`/vehicle-tracking-settings/${provider}/credentials`)
       .reply(expectRequest({statusCode: 200, token, jwtToken, requireJwtTokenOnGet: true, query}));
-    return api.accounts.vehicleTrackingSettings.credentials.get({
-      token, jwtToken, provider, query
-    }).then((httpResponse) => {
-      assert.deepStrictEqual(httpResponse.status, 200);
-    });
+    const httpResponse = await api.accounts.vehicleTrackingSettings.credentials.get({token, jwtToken, provider, query});
+    assert.deepStrictEqual(httpResponse.status, 200);
   });
 
-  it("should GET whether vehicle tracking is enabled with the query", () => {
+  it("should GET whether vehicle tracking is enabled with the query", async () => {
     const query = {providerId: "6261875eaad6f32745351fe2"};
     axiosMock.onGet("/vehicle-tracking-settings/enabled")
       .reply(expectRequest({statusCode: 200, token, jwtToken, requireJwtTokenOnGet: true, query}));
-    return api.accounts.vehicleTrackingSettings.enabled.get({token, jwtToken, query}).then((httpResponse) => {
-      assert.deepStrictEqual(httpResponse.status, 200);
-    });
+    const httpResponse = await api.accounts.vehicleTrackingSettings.enabled.get({token, jwtToken, query});
+    assert.deepStrictEqual(httpResponse.status, 200);
   });
 });
