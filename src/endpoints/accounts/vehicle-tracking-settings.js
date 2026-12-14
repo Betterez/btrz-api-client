@@ -22,7 +22,7 @@ function vehicleTrackingSettingsFactory({client, internalAuthTokenProvider}) {
    */
   function get({token, jwtToken, provider, query = {}, headers}) {
     return client({
-      url: `/vehicle-tracking-settings/${provider}`,
+      url: `/vehicle-tracking-settings/${encodeURIComponent(provider)}`,
       params: query,
       headers: authorizationHeaders({token, jwtToken, internalAuthTokenProvider, headers})
     });
@@ -40,7 +40,7 @@ function vehicleTrackingSettingsFactory({client, internalAuthTokenProvider}) {
    */
   function update({token, jwtToken, provider, data, headers}) {
     return client({
-      url: `/vehicle-tracking-settings/${provider}`,
+      url: `/vehicle-tracking-settings/${encodeURIComponent(provider)}`,
       method: "put",
       headers: authorizationHeaders({token, jwtToken, internalAuthTokenProvider, headers}),
       data
@@ -59,7 +59,7 @@ function vehicleTrackingSettingsFactory({client, internalAuthTokenProvider}) {
    */
   function getCredentials({token, jwtToken, provider, query = {}, headers}) {
     return client({
-      url: `/vehicle-tracking-settings/${provider}/credentials`,
+      url: `/vehicle-tracking-settings/${encodeURIComponent(provider)}/credentials`,
       params: query,
       headers: authorizationHeaders({token, jwtToken, internalAuthTokenProvider, headers})
     });

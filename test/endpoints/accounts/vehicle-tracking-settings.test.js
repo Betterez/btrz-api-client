@@ -34,6 +34,24 @@ describe("accounts/vehicle-tracking-settings", () => {
     assert.deepStrictEqual(httpResponse.status, 200);
   });
 
+  it("should encode the provider in the URL", async () => {
+    axiosMock.onGet("/vehicle-tracking-settings/bykom%2Fcredentials")
+      .reply(expectRequest({statusCode: 200, token, jwtToken, requireJwtTokenOnGet: true}));
+    axiosMock.onPut("/vehicle-tracking-settings/bykom%2Fx")
+      .reply(expectRequest({statusCode: 200, token, jwtToken, body: {}}));
+    axiosMock.onGet("/vehicle-tracking-settings/bykom%2Fx/credentials")
+      .reply(expectRequest({statusCode: 200, token, jwtToken, requireJwtTokenOnGet: true}));
+
+    const responses = [
+      await api.accounts.vehicleTrackingSettings.get({token, jwtToken, provider: "bykom/credentials"}),
+      await api.accounts.vehicleTrackingSettings.update({token, jwtToken, provider: "bykom/x", data: {}}),
+      await api.accounts.vehicleTrackingSettings.credentials.get({token, jwtToken, provider: "bykom/x"})
+    ];
+    assert.deepStrictEqual(responses.map((httpResponse) => {
+      return httpResponse.status;
+    }), [200, 200, 200]);
+  });
+
   it("should GET whether vehicle tracking is enabled with the query", async () => {
     const query = {providerId: "6261875eaad6f32745351fe2"};
     axiosMock.onGet("/vehicle-tracking-settings/enabled")
