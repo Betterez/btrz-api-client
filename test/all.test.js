@@ -74,6 +74,7 @@ require("./endpoints/coltrane/merged-fare-tables.test.js");
 require("./endpoints/coltrane/paths.test.js");
 require("./endpoints/endpoints_helpers.test.js");
 require("./endpoints/gps/scanner-app-location.js");
+require("./endpoints/gps/vehicle-positions.test.js");
 require("./endpoints/inventory/amenities.test.js");
 require("./endpoints/inventory/amenity-groups.test.js");
 require("./endpoints/inventory/banks.test.js");
