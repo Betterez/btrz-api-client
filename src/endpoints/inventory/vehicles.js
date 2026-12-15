@@ -104,11 +104,13 @@ function vehiclesFactory({client, internalAuthTokenProvider}) {
    * @param {string} [opts.token] - API key
    * @param {string} [opts.jwtToken] - JWT or internal auth symbol
    * @param {string} opts.vehicleId - Vehicle id
+   * @param {Object} [opts.query] - Query params (providerId)
    * @param {Object} [opts.headers] - Optional headers
    * @returns {Promise<import("axios").AxiosResponse<VehicleResponse>>}
    */
-  function get({vehicleId, token, jwtToken, headers}) {
+  function get({vehicleId, token, jwtToken, query = {}, headers}) {
     return client.get(`/vehicles/${vehicleId}`, {
+      params: query,
       headers: authorizationHeaders({token, jwtToken, internalAuthTokenProvider, headers})
     });
   }
