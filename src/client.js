@@ -251,6 +251,7 @@ function createAccounts({baseURL, headers, timeout, overrideFn, internalAuthToke
     trustedMachines: require("./endpoints/accounts/trusted-machines.js")({client, internalAuthTokenProvider}),
     twilioSettings: require("./endpoints/accounts/twilio-settings.js")({client, internalAuthTokenProvider}),
     users: require("./endpoints/accounts/users.js")({client, internalAuthTokenProvider}),
+    vehicleTrackingSettings: require("./endpoints/accounts/vehicle-tracking-settings.js")({client, internalAuthTokenProvider}),
     verifiedEmails: require("./endpoints/accounts/verified-emails.js")({client, internalAuthTokenProvider}),
     __test: {
       client

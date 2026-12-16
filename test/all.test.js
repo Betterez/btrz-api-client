@@ -44,6 +44,7 @@ require("./endpoints/accounts/transport-regulation-settings.test.js");
 require("./endpoints/accounts/trusted-machines.test.js");
 require("./endpoints/accounts/twilio-settings.test.js");
 require("./endpoints/accounts/users.js");
+require("./endpoints/accounts/vehicle-tracking-settings.test.js");
 require("./endpoints/accounts/verified-emails.test.js");
 require("./endpoints/accounts/websales-config.test.js");
 require("./endpoints/btrzpay/adyen.test.js");
