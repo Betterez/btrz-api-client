@@ -1,3 +1,4 @@
+const assert = require("node:assert/strict");
 const {
   axiosMock, expectRequest
 } = require("./../../test-helpers.js");
@@ -52,6 +53,14 @@ describe("inventory/vehicles", () => {
       token,
       vehicleId
     });
+  });
+
+  it("should get a vehicle with the query", async () => {
+    const vehicleId = "1234";
+    const query = {providerId: "6261875eaad6f32745351fe2"};
+    axiosMock.onGet(`/vehicles/${vehicleId}`).reply(expectRequest({statusCode: 200, token, jwtToken}));
+    const httpResponse = await api.inventory.vehicles.get({jwtToken, token, vehicleId, query});
+    assert.deepStrictEqual(httpResponse.config.params, query);
   });
 
   it("should delete a vehicle", () => {

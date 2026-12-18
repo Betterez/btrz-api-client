@@ -382,6 +382,27 @@ describe("operations/manifest", () => {
       }));
     return api.operations.manifest.createDispatchReporting({token, jwtToken, data});
   });
+
+  it("should get the position of a manifest's vehicle", async () => {
+    const query = {providerId};
+    axiosMock.onGet("/manifests/5f1c0a2b3c4d5e6f7a8b9c0d/vehicle-positions").reply(expectRequest({
+      statusCode: 200, token, jwtToken, requireJwtTokenOnGet: true, query
+    }));
+    const httpResponse = await api.operations.manifest.vehiclePositions.get({
+      token, jwtToken, manifestKey: "5f1c0a2b3c4d5e6f7a8b9c0d", query
+    });
+    assert.deepStrictEqual(httpResponse.status, 200);
+  });
+
+  it("should encode the manifest key when getting the position of its vehicle", async () => {
+    axiosMock.onGet("/manifests/scheduleId%2B2026-12-15/vehicle-positions").reply(expectRequest({
+      statusCode: 200, token, jwtToken, requireJwtTokenOnGet: true
+    }));
+    const httpResponse = await api.operations.manifest.vehiclePositions.get({
+      token, jwtToken, manifestKey: "scheduleId+2026-12-15"
+    });
+    assert.deepStrictEqual(httpResponse.status, 200);
+  });
 });
 
 describe("operations/manifest/legs/tickets/noshow", () => {

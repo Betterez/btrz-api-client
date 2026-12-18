@@ -766,6 +766,26 @@ function manifestFactory({
     }
   };
 
+  const vehiclePositions = {
+    /**
+     * GET /manifests/:manifestKey/vehicle-positions - get the last reported position of the manifest's vehicle.
+     * @param {Object} opts
+     * @param {string} [opts.token] - API key
+     * @param {string} [opts.jwtToken] - JWT or internal auth symbol
+     * @param {string} opts.manifestKey - Manifest id, or schedule id and date
+     * @param {Object} [opts.query] - Query params (providerId)
+     * @param {Object} [opts.headers] - Optional headers
+     * @returns {Promise<import("axios").AxiosResponse<{ vehiclePosition: Object }>>}
+     */
+    get({token, jwtToken, manifestKey, query = {}, headers}) {
+      return client({
+        url: `/manifests/${encodeURIComponent(manifestKey)}/vehicle-positions`,
+        params: query,
+        headers: authorizationHeaders({token, jwtToken, internalAuthTokenProvider, headers})
+      });
+    }
+  };
+
   const reports = {
     /**
      * GET /manifests/:id/reports - get manifest reports.
@@ -981,6 +1001,7 @@ function manifestFactory({
     manifestsExceptions,
     checkIn,
     legs,
+    vehiclePositions,
     reports,
     labels,
     driverRelays,
