@@ -213,6 +213,7 @@ function createAccounts({baseURL, headers, timeout, overrideFn, internalAuthToke
     exchangeReceipts: require("./endpoints/accounts/exchange-receipts.js")({client, internalAuthTokenProvider}),
     externalCustomers: require("./endpoints/accounts/external-customers.js")({client, internalAuthTokenProvider}),
     goalSettings: require("./endpoints/accounts/goal-settings.js")({client, internalAuthTokenProvider}),
+    megafySettings: require("./endpoints/accounts/megafy-settings.js")({client, internalAuthTokenProvider}),
     images: require("./endpoints/accounts/images.js")({client, internalAuthTokenProvider}),
     interline: require("./endpoints/accounts/interline.js")({client, internalAuthTokenProvider}),
     lexicons: require("./endpoints/accounts/lexicons.js")({client, internalAuthTokenProvider}),
