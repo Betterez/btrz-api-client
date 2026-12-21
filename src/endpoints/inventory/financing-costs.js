@@ -28,7 +28,7 @@ const {
  * @param {Object} deps
  * @param {import("axios").AxiosInstance} deps.client
  * @param {{ getToken: function(): string }} [deps.internalAuthTokenProvider]
- * @returns {{ all: function, get: function, create: function, update: function, remove: function }}
+ * @returns {{ all: function, get: function, create: function, update: function, remove: function, megafySync: function }}
  */
 function financingCostsFactory({client, internalAuthTokenProvider}) {
   /**
@@ -139,12 +139,35 @@ function financingCostsFactory({client, internalAuthTokenProvider}) {
     });
   }
 
+  /**
+   * POST /financing-costs/megafy-sync - sync the agency's financing costs for a provider from Megafy.
+   * @param {Object} opts
+   * @param {string} [opts.token] - API key
+   * @param {string} [opts.jwtToken] - JWT or internal auth symbol
+   * @param {string} opts.agencyId - Agency account id
+   * @param {string} opts.providerId - Provider account id
+   * @param {Object} [opts.headers] - Optional headers
+   * @returns {Promise<import("axios").AxiosResponse<Object>>}
+   */
+  function megafySync({jwtToken, token, agencyId, providerId, headers}) {
+    return client({
+      url: "/financing-costs/megafy-sync",
+      method: "post",
+      headers: authorizationHeaders({token, jwtToken, internalAuthTokenProvider, headers}),
+      data: {
+        agencyId,
+        providerId
+      }
+    });
+  }
+
   return {
     all,
     get,
     create,
     update,
-    remove
+    remove,
+    megafySync
   };
 }
 
