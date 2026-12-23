@@ -16,7 +16,7 @@ export = financingCostsFactory;
  * @param {Object} deps
  * @param {import("axios").AxiosInstance} deps.client
  * @param {{ getToken: function(): string }} [deps.internalAuthTokenProvider]
- * @returns {{ all: function, get: function, create: function, update: function, remove: function, megafySync: function }}
+ * @returns {{ all: function, get: function, create: function, update: function, remove: function, megafySync: object }}
  */
 declare function financingCostsFactory({ client, internalAuthTokenProvider }: {
     client: import("axios").AxiosInstance;
@@ -29,7 +29,7 @@ declare function financingCostsFactory({ client, internalAuthTokenProvider }: {
     create: Function;
     update: Function;
     remove: Function;
-    megafySync: Function;
+    megafySync: object;
 };
 declare namespace financingCostsFactory {
     export { FinancingCostValidity, FinancingCostsQuery };

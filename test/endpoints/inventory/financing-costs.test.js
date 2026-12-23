@@ -69,7 +69,7 @@ describe("inventory/financing-costs", () => {
     const providerId = "provider-id";
     axiosMock.onPost("/financing-costs/megafy-sync")
       .reply(expectRequest({statusCode: 200, token, jwtToken, body: {agencyId, providerId}}));
-    return api.inventory.financingCosts.megafySync({
+    return api.inventory.financingCosts.megafySync.create({
       jwtToken,
       token,
       agencyId,
