@@ -17,6 +17,7 @@ require("./endpoints/accounts/exchange-rates.test.js");
 require("./endpoints/accounts/exchange-receipts.test.js");
 require("./endpoints/accounts/external-customers.test.js");
 require("./endpoints/accounts/goal-settings.test.js");
+require("./endpoints/accounts/megafy-settings.test.js");
 require("./endpoints/accounts/images.test.js");
 require("./endpoints/accounts/interline.test.js");
 require("./endpoints/accounts/journey-prices-settings.test.js");

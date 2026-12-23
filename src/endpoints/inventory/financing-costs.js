@@ -16,11 +16,19 @@ const {
  */
 
 /**
+ * @typedef {Object} FinancingCostValidity
+ * @property {string|null} [issuer] - Bank or issuer offering the cost
+ * @property {string[]} [bins] - Allowed 6-8 digit BINs; empty means any card of the brand
+ * @property {string[]} [excludedBins] - BINs never allowed
+ * @property {string|null} [validFrom] - First valid day (YYYY-MM-DD) in the account's time zone
+ * @property {string|null} [validTo] - Last valid day (YYYY-MM-DD); null means no end
+ */
+/**
  * Factory for financing-costs API (btrz-api-inventory).
  * @param {Object} deps
  * @param {import("axios").AxiosInstance} deps.client
  * @param {{ getToken: function(): string }} [deps.internalAuthTokenProvider]
- * @returns {{ all: function, get: function, create: function, update: function, remove: function }}
+ * @returns {{ all: function, get: function, create: function, update: function, remove: function, megafySync: object }}
  */
 function financingCostsFactory({client, internalAuthTokenProvider}) {
   /**
@@ -74,10 +82,10 @@ function financingCostsFactory({client, internalAuthTokenProvider}) {
    * @param {Object} opts
    * @param {string} [opts.token] - API key
    * @param {string} [opts.jwtToken] - JWT or internal auth symbol
-   * @param {Object} opts.financingCost - Financing cost (name, internalId, currencyCode, dow, creditCard, maxQuota, interest, enabled)
+   * @param {Object} opts.financingCost - Financing cost (name, internalId, currencyCode, dow, creditCard, maxQuota, interest, enabled; optional issuer, bins, excludedBins, validFrom, validTo, see FinancingCostValidity)
    * @param {Object} [opts.headers] - Optional headers
    * @returns {Promise<import("axios").AxiosResponse<{ financingcost: Object }>>}
-   * @throws When response is 4xx/5xx (400 WRONG_DATA, 401, 409 duplicated internalId, 500)
+   * @throws When response is 4xx/5xx (400 WRONG_DATA, 400 INVALID_FINANCINGCOST_BINS, 400 INVALID_FINANCINGCOST_VALIDITY, 401, 409 duplicated internalId, 500)
    */
   function create({jwtToken, token, financingCost, headers}) {
     return client({
@@ -115,10 +123,10 @@ function financingCostsFactory({client, internalAuthTokenProvider}) {
    * @param {string} [opts.token] - API key
    * @param {string} [opts.jwtToken] - JWT or internal auth symbol
    * @param {string} opts.id - Financing cost id (24 hex characters)
-   * @param {Object} opts.financingCost - Financing cost (name, internalId, currencyCode, dow, creditCard, maxQuota, interest, enabled)
+   * @param {Object} opts.financingCost - Financing cost (name, internalId, currencyCode, dow, creditCard, maxQuota, interest, enabled; optional issuer, bins, excludedBins, validFrom, validTo, see FinancingCostValidity)
    * @param {Object} [opts.headers] - Optional headers
    * @returns {Promise<import("axios").AxiosResponse<{ financingcost: Object }>>}
-   * @throws When response is 4xx/5xx (400 WRONG_DATA, 401, 404 not found, 409 duplicated internalId, 500)
+   * @throws When response is 4xx/5xx (400 WRONG_DATA, 400 INVALID_FINANCINGCOST_BINS, 400 INVALID_FINANCINGCOST_VALIDITY, 401, 404 not found, 409 duplicated internalId, 500)
    */
   function update({jwtToken, token, id, financingCost, headers}) {
     return client({
@@ -131,12 +139,38 @@ function financingCostsFactory({client, internalAuthTokenProvider}) {
     });
   }
 
+  /** @type {{ create: function }} */
+  const megafySync = {
+    /**
+     * POST /financing-costs/megafy-sync - sync the agency's financing costs for a provider from Megafy.
+     * @param {Object} opts
+     * @param {string} [opts.token] - API key
+     * @param {string} [opts.jwtToken] - JWT or internal auth symbol
+     * @param {string} opts.agencyId - Agency account id
+     * @param {string} opts.providerId - Provider account id
+     * @param {Object} [opts.headers] - Optional headers
+     * @returns {Promise<import("axios").AxiosResponse<Object>>}
+     */
+    create({jwtToken, token, agencyId, providerId, headers}) {
+      return client({
+        url: "/financing-costs/megafy-sync",
+        method: "post",
+        headers: authorizationHeaders({token, jwtToken, internalAuthTokenProvider, headers}),
+        data: {
+          agencyId,
+          providerId
+        }
+      });
+    }
+  };
+
   return {
     all,
     get,
     create,
     update,
-    remove
+    remove,
+    megafySync
   };
 }
 
