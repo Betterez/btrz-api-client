@@ -73,6 +73,23 @@ describe("accounts/shifts", () => {
     });
   });
 
+  it("should get the accounting cut preview of the agency sent as agencyId", () => {
+    const query = {agencyId: "agency1"};
+    axiosMock.onGet("/shifts/location-closures/accounting-cut/preview")
+      .reply(expectRequest({statusCode: 200, token, jwtToken, query}));
+    return api.accounts.shifts.locationClosures.accountingCut.preview.get({token, jwtToken, query});
+  });
+
+  it("should create an accounting cut with the period in the body", () => {
+    const data = {
+      periodStart: {value: "2026-12-01T00:00:00.000Z", offset: 0},
+      periodEnd: {value: "2026-12-02T00:00:00.000Z", offset: 0}
+    };
+    axiosMock.onPost("/shifts/location-closures/accounting-cut")
+      .reply(expectRequest({statusCode: 200, token, jwtToken, body: data}));
+    return api.accounts.shifts.locationClosures.accountingCut.create({token, jwtToken, data});
+  });
+
   it("should create the shift-location-closure comment", () => {
     const locationClosureId = "locationClosure1";
     const locationClosureComment = {};

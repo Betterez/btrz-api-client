@@ -171,6 +171,45 @@ function shiftsFactory({client, internalAuthTokenProvider}) {
     }
   };
 
+  const accountingCutPreview = {
+    /**
+     * GET /shifts/location-closures/accounting-cut/preview - get the accounting cut an agency would get now, without storing it.
+     * @param {Object} opts
+     * @param {string} [opts.token] - API key
+     * @param {string} [opts.jwtToken] - JWT or internal auth symbol
+     * @param {{agencyId?: string}} [opts.query] - agencyId: an agency can only send its own, the default
+     * @param {Object} [opts.headers] - Optional headers
+     * @returns {Promise<import("axios").AxiosResponse>}
+     */
+    get({token, jwtToken, query, headers}) {
+      return client.get("/shifts/location-closures/accounting-cut/preview", {
+        headers: authorizationHeaders({token, jwtToken, internalAuthTokenProvider, headers}),
+        params: query
+      });
+    }
+  };
+
+  const accountingCut = {
+    /**
+     * POST /shifts/location-closures/accounting-cut - close the cash register of an agency.
+     * @param {Object} opts
+     * @param {string} [opts.token] - API key
+     * @param {string} [opts.jwtToken] - JWT or internal auth symbol
+     * @param {{agencyId?: string, periodStart: Object, periodEnd: Object}} opts.data - The period returned by the preview
+     * @param {Object} [opts.headers] - Optional headers
+     * @returns {Promise<import("axios").AxiosResponse>}
+     */
+    create({token, jwtToken, data, headers}) {
+      return client({
+        url: "/shifts/location-closures/accounting-cut",
+        method: "post",
+        headers: authorizationHeaders({token, jwtToken, internalAuthTokenProvider, headers}),
+        data
+      });
+    },
+    preview: accountingCutPreview
+  };
+
   const locationClosures = {
     /**
      * POST /shifts/location-closures - create a location closure.
@@ -222,6 +261,7 @@ function shiftsFactory({client, internalAuthTokenProvider}) {
         headers: authorizationHeaders({token, jwtToken, internalAuthTokenProvider, headers})
       });
     },
+    accountingCut,
     comments: locationClosureComments,
     status: locationClosureStatus
   };
