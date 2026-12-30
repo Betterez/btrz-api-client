@@ -19,6 +19,16 @@ describe("accounts/megafy-settings", () => {
     });
   });
 
+  it("should get the megafy settings of a provider with the query", () => {
+    const query = {providerId: "55ddf08bb33e862b7f0003de"};
+    axiosMock.onGet("/megafy-settings").reply(expectRequest({statusCode: 200, token, jwtToken, query}));
+    return api.accounts.megafySettings.get({
+      jwtToken,
+      token,
+      query
+    });
+  });
+
   it("should update the megafy settings", () => {
     const megafySettings = {
       enabled: true,
